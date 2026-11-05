@@ -19,7 +19,11 @@
     "network:status": "tsx src/cli.ts network:status",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sol:build": "forge build",
+    "sol:test": "forge test -vv",
+    "sol:fmt": "forge fmt",
+    "test:all": "npm test && forge test"
   },
   "dependencies": {
     "ethers": "^6.17.0"

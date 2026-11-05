@@ -20,3 +20,8 @@ data/
 .DS_Store
 .vscode/
 .idea/
+
+# Foundry build output
+out/
+cache/
+broadcast/

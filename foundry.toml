@@ -1,0 +1,23 @@
+# Foundry config. Solidity lives in contracts/ so it doesn't collide with the
+# TypeScript CLI in src/ and test/.
+[profile.default]
+src = "contracts"
+test = "contracts/test"
+script = "contracts/script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc_version = "0.8.30"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "forge-std/=lib/forge-std/src/",
+]
+
+[fmt]
+line_length = 100
+
+[rpc_endpoints]
+# `forge script ... --rpc-url sepolia` / `cast ... --rpc-url sepolia` read this from .env
+sepolia = "${SEPOLIA_RPC_URL}"

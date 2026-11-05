@@ -235,6 +235,46 @@ The suites cover:
 
 ---
 
+## Solidity (Foundry)
+
+Contracts are written in Solidity and built and tested with [Foundry](https://getfoundry.sh).
+
+```
+contracts/            Solidity sources          (e.g. TestToken.sol — starter example)
+contracts/test/       Foundry tests (*.t.sol)
+contracts/script/     Deployment scripts (empty for now)
+lib/                  forge-std + OpenZeppelin Contracts v5 (git submodules)
+foundry.toml          Compiler 0.8.30, optimizer on, import remappings
+out/, cache/          Build output (git-ignored)
+```
+
+**One-time setup**
+
+```bash
+curl -L https://foundry.paradigm.xyz | bash && foundryup   # installs forge, cast, anvil, chisel
+git submodule update --init --recursive                    # fetch lib/ after a fresh clone
+```
+
+**Everyday commands**
+
+```bash
+npm run sol:build          # forge build: compile; ABI + bytecode land in out/<File>.sol/<Contract>.json
+npm run sol:test           # forge test -vv: fast in-memory EVM, no RPC, no gas
+forge test --match-test Approve -vvvv    # one test, with full call traces
+npm run sol:fmt            # forge fmt
+npm run test:all           # TypeScript + Solidity tests
+anvil                      # local chain at http://127.0.0.1:8545 (chain ID 31337) with funded dev accounts
+chisel                     # Solidity REPL
+```
+
+Import OpenZeppelin as `@openzeppelin/contracts/...` and forge-std as `forge-std/...`. In tests, `vm.prank(addr)`
+makes the next call come from `addr`, which is how you act as Alice, Bob, Charlie or Dana.
+
+Deploying to Sepolia from the CLI isn't wired up yet (Phase 2). `foundry.toml` already defines an
+`rpc_endpoints.sepolia` alias that reads `SEPOLIA_RPC_URL` from `.env`.
+
+---
+
 ## Security precautions
 
 - **Never commit keys.** `.wallets/`, `.env`, and `data/` are git-ignored. Before committing, check with `git status` and `git check-ignore -v .wallets/wallets.json`.
