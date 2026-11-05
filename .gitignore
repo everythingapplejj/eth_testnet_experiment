@@ -1,0 +1,22 @@
+# Dependencies / build output
+node_modules/
+dist/
+coverage/
+
+# Local environment (may contain RPC API keys)
+.env
+.env.*
+!.env.example
+
+# PRIVATE KEYS — never commit
+.wallets/
+*.key
+keystore*/
+
+# Local experiment data (transaction history)
+data/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

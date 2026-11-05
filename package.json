@@ -1,0 +1,33 @@
+{
+  "name": "eth-testnet-experiment",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Controlled four-wallet Ethereum Sepolia testnet environment for blockchain security research (Phase 1).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "wallets:init": "tsx src/cli.ts wallets:init",
+    "wallets:list": "tsx src/cli.ts wallets:list",
+    "wallets:balances": "tsx src/cli.ts wallets:balances",
+    "wallets:funding": "tsx src/cli.ts wallets:funding",
+    "wallets:distribute": "tsx src/cli.ts wallets:distribute",
+    "wallets:transfer": "tsx src/cli.ts wallets:transfer",
+    "wallets:history": "tsx src/cli.ts wallets:history",
+    "network:status": "tsx src/cli.ts network:status",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}
