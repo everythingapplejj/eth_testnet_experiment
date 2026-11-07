@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
-import type { JsonRpcProvider } from "ethers";
+import { formatUnits, type JsonRpcProvider } from "ethers";
 import { getBalanceReport } from "./balances";
 import { SEPOLIA, explorerAddressUrl, getConfig, loadDotEnv, type AppConfig } from "./config";
 import { AppError, ValidationError, describeError } from "./errors";
@@ -10,10 +10,11 @@ import { FAUCETS, waitForFunds } from "./funding";
 import { TxHistory } from "./history";
 import { createProvider, getNetworkStatus, redactRpcUrl, verifyNetwork } from "./network";
 import { executeTransfer, parseEthAmount, prepareTransfer, type TransferPlan } from "./transfer";
+import { getTokenReport, resolveTokenAddress } from "./token";
 import { FUNDING_WALLET_ID, WALLET_DEFINITIONS } from "./wallets/definitions";
 import {
   generateWalletSet, loadManagedWallets, loadWalletFile, resolveWallet, saveWalletFile,
-  walletFileExists, walletLabel, type ManagedWallet, type PublicWallet,
+  walletFileExists, walletLabel, toPublic, type ManagedWallet, type PublicWallet,
 } from "./wallets/keystore";
 
 // ---------------------------------------------------------------------------- helpers
@@ -151,6 +152,35 @@ const commands: Record<string, { usage: string; run: (v: Values) => Promise<void
     usage: "wallets:balances          Live Sepolia balances + nonces for all wallets",
     async run() {
       await printBalances(await connect());
+    },
+  },
+
+  "token:status": {
+    usage: "token:status [--address <contract-address>]   Deployed IlliniToken details and ILT balances for A–D",
+    async run(v) {
+      const address = resolveTokenAddress(typeof v.address === "string" ? v.address : process.env.ILT_ADDRESS);
+      const config = getConfig();
+      const wallets = loadWalletFile(config.walletsFile).wallets.map(toPublic);
+      const provider = createProvider(config);
+      try {
+        await verifyNetwork(provider, { timeoutMs: config.rpcTimeoutMs });
+        const report = await getTokenReport(provider, address, wallets);
+        console.log(`Network:      ${SEPOLIA.displayName} (chain ID ${SEPOLIA.chainId})`);
+        console.log(`Block:        ${report.blockNumber}`);
+        console.log(`Contract:     ${report.address} (deployed)`);
+        console.log(`Token:        ${report.name} (${report.symbol})`);
+        console.log(`Decimals:     ${report.decimals}`);
+        console.log(`Owner:        ${report.owner}`);
+        console.log(`Total supply: ${formatUnits(report.totalSupply, report.decimals)} ${report.symbol}`);
+        console.log(`Explorer:     ${explorerAddressUrl(report.address)}\n`);
+        for (const w of report.wallets) {
+          console.log(walletLabel(w));
+          console.log(`  Address: ${w.address}`);
+          console.log(`  Balance: ${formatUnits(w.balance, report.decimals)} ${report.symbol}\n`);
+        }
+      } finally {
+        provider.destroy();
+      }
     },
   },
 
@@ -328,6 +358,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
         from: { type: "string" },
         to: { type: "string" },
         amount: { type: "string" },
+        address: { type: "string" },
         "dry-run": { type: "boolean" },
         yes: { type: "boolean", short: "y" },
         json: { type: "boolean" },

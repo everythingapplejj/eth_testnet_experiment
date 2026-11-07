@@ -64,6 +64,7 @@ cp .env.example .env      # then edit SEPOLIA_RPC_URL
 | Variable            | Required | Default                  | Purpose |
 |---------------------|----------|--------------------------|---------|
 | `SEPOLIA_RPC_URL`   | yes (for on-chain commands) | — | Sepolia JSON-RPC endpoint |
+| `ILT_ADDRESS`       | for `token:status` unless `--address` is passed | — | Deployed IlliniToken contract address |
 | `WALLETS_FILE`      | no | `.wallets/wallets.json`  | Private-key file location |
 | `HISTORY_FILE`      | no | `data/tx-history.jsonl`  | Transaction log location |
 | `TX_CONFIRMATIONS`  | no | `1`                      | Confirmations to wait for |
@@ -97,7 +98,8 @@ RPC connection OK.
 
 ## Commands
 
-All commands run through npm scripts. Pass options after `--`.
+The wallet CLI commands run through npm scripts. Pass options after `--`.
+Contract deployment and ILT transfers use the Foundry commands shown below.
 
 | Command | What it does |
 |---|---|
@@ -105,6 +107,7 @@ All commands run through npm scripts. Pass options after `--`.
 | `npm run wallets:init -- --force` | Regenerate. You must type `overwrite`, and the old file is kept as a backup |
 | `npm run wallets:list` | Names, roles, addresses, Etherscan links (offline) |
 | `npm run wallets:balances` | Live balance + nonce for all four wallets, network name, block number |
+| `npm run token:status [-- --address <contract-address>]` | Deployed token metadata, owner, total supply, and ILT balances for all four wallets |
 | `npm run wallets:funding [-- --watch]` | Faucet instructions for Wallet A; `--watch` waits for the deposit |
 | `npm run wallets:distribute -- --amount 0.01 [--dry-run] [--yes]` | Send the amount from A to each of B, C and D |
 | `npm run wallets:transfer -- --from A --to B --amount 0.001 [--dry-run] [--yes]` | Any wallet → any wallet |
@@ -113,7 +116,157 @@ All commands run through npm scripts. Pass options after `--`.
 | `npm run cli -- help` | Usage |
 
 Wallets can be referenced by ID (`A`), name (`alice`, any case), or one of the four managed addresses.
-Transfers to addresses outside the four wallets are rejected on purpose.
+The ETH transfer CLI rejects transfers to addresses outside the four wallets.
+
+### Deploy IlliniToken to Sepolia
+
+Run these commands from the project root, with `SEPOLIA_RPC_URL` configured in `.env` and
+Sepolia ETH in Alice's wallet for gas. If `cast` or `forge` is installed but not found, run
+`export PATH="$HOME/.foundry/bin:$PATH"` in the terminal.
+
+The `illini-deployer` Foundry account must hold Alice's key. It has already been imported for this
+workspace. To configure it on another machine, run `cast wallet import illini-deployer --interactive`,
+enter Alice's private key locally at the hidden prompt, and choose a keystore password. The prompt
+expects a private key, not a wallet address. Never paste the key into chat or commit it to Git.
+
+Verify the account before deploying:
+
+```bash
+cast wallet address --account illini-deployer
+```
+
+Enter the keystore password. The expected Alice address for this workspace is
+`0xB5B5df9dDa2C771561E8D8e91De0C3f169bde9e4`.
+
+Compile and deploy:
+
+```bash
+forge build
+forge create contracts/IlliniToken.sol:IlliniToken \
+  --rpc-url sepolia \
+  --account illini-deployer \
+  --broadcast
+```
+
+The deployment command sends a transaction and spends Alice's Sepolia ETH for gas. No constructor
+arguments are needed. Alice becomes the permanent owner and receives the initial 1,000,000 ILT;
+the contract has no ownership-transfer function. Save the `Deployed to:` address and transaction hash.
+Running the deployment command again creates a new contract.
+
+The existing deployment for this workspace is
+[`0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63`](https://sepolia.etherscan.io/address/0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63).
+
+### Check the deployed IlliniToken
+
+Set `ILT_ADDRESS` in `.env` to the contract address printed under `Deployed to:` after deployment.
+For the existing deployment in this workspace, the line is:
+
+```dotenv
+ILT_ADDRESS=0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63
+```
+
+Use the new address if you redeploy. This is the token contract's address, rather than Alice's wallet
+address or the deployment transaction hash. Then run:
+
+```bash
+npm run token:status
+```
+
+For a one-time address override, use `npm run token:status -- --address <contract-address>`.
+The command checks Sepolia and that contract code exists, then reads token details and the A–D
+balances at the same block. It does not send transactions or require a Foundry keystore password.
+`wallets:balances` continues to show ETH balances; `token:status` shows ILT balances.
+
+### Send ILT from Alice to Bob
+
+For the existing deployment, send **100 ILT** with:
+
+```bash
+cast send 0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63 \
+  "transfer(address,uint256)" \
+  0xe140a6f6b5E903b6FFA92b680154522257dE2da5 \
+  100000000000000000000 \
+  --rpc-url sepolia \
+  --account illini-deployer
+```
+
+The first address is the token contract; the second is Bob's wallet. Replace the contract address if
+you redeploy. Enter Alice's keystore password when prompted. **This sends a transaction**, moving
+100 ILT to Bob and spending Alice's Sepolia ETH for gas. Each successful run sends another 100 ILT.
+
+ILT uses 18 decimals, so the integer amount is `100 × 10^18 = 100000000000000000000` base units.
+For 1 ILT, use `1000000000000000000`.
+
+After confirmation, check:
+
+```bash
+npm run token:status
+```
+
+If this is the first transfer after deployment, Alice should have **999,900 ILT**, Bob **100 ILT**,
+and total supply should remain **1,000,000 ILT**. `npm run wallets:transfer` sends ETH;
+use the `cast send` command above to transfer ILT. Transfers made with `cast` are visible on Sepolia
+Etherscan but are not recorded in the CLI's `wallets:history` log.
+
+### Cast command examples
+
+`cast` is Foundry's command-line tool for interacting with Ethereum. `forge` builds, tests, and
+deploys contracts; `cast` reads blockchain data, manages wallets, and sends transactions.
+The npm CLI uses the JavaScript library ethers for its blockchain operations.
+
+Run these examples from the project root with `SEPOLIA_RPC_URL` configured in `.env`.
+They use the existing IlliniToken deployment; update its address if you redeploy.
+
+**Check Alice's wallet address** (local operation; asks for the keystore password):
+
+```bash
+cast wallet address --account illini-deployer
+```
+
+**Check Alice's Sepolia ETH balance** (read-only, no gas):
+
+```bash
+cast balance 0xB5B5df9dDa2C771561E8D8e91De0C3f169bde9e4 \
+  --ether --rpc-url sepolia
+```
+
+**Read the token's name** (read-only, no gas):
+
+```bash
+cast call 0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63 \
+  "name()(string)" \
+  --rpc-url sepolia
+```
+
+**Read Bob's ILT balance** (read-only, no gas):
+
+```bash
+cast call 0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63 \
+  "balanceOf(address)(uint256)" \
+  0xe140a6f6b5E903b6FFA92b680154522257dE2da5 \
+  --rpc-url sepolia
+```
+
+The result is in base units. Divide by `10^18` for ILT; for example,
+`1000000000000000000` base units equals 1 ILT.
+
+**Send 1 ILT from Alice to Bob** (sends a transaction and costs Alice Sepolia ETH for gas):
+
+```bash
+cast send 0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63 \
+  "transfer(address,uint256)" \
+  0xe140a6f6b5E903b6FFA92b680154522257dE2da5 \
+  1000000000000000000 \
+  --rpc-url sepolia \
+  --account illini-deployer
+```
+
+Enter Alice's keystore password when prompted. Each successful run sends another 1 ILT.
+After confirmation, see all four wallets' balances in readable ILT amounts:
+
+```bash
+npm run token:status
+```
 
 ### 1. Generate wallets
 

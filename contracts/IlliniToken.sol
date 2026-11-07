@@ -10,10 +10,10 @@ pragma solidity ^0.8.24;
 // administrator-controlled minting, token burning, and standard ERC-20 transfers,
 // balances, total-supply tracking, and events.
 //
-// TODO: Implement this assignment yourself. See "Program 1" in README.md for the
-// functional requirements, expected functions, and suggested test cases.
+// See "Program 1" in README.md for the functional requirements, expected
+// functions, and suggested test cases.
 
-//* Creating Contact Object
+//* Creating Contract Object
 contract IlliniToken {
 
     string public constant name = "IlliniToken";
@@ -32,7 +32,7 @@ contract IlliniToken {
     //*  ERC 20 Events
 
     event Transfer(address indexed from, address indexed to, uint256 value); //* this is the transfer function from --> to with value
-    event Approval(address indexed tokenOwner, address indexed spender, uint256 value); //* this is how the tokenowner lets the spender spend spend certain allowance.
+    event Approval(address indexed tokenOwner, address indexed spender, uint256 value); //* this is how the tokenowner lets the spender spend a certain allowance.
 
     modifier onlyOwner() {
         require(msg.sender == owner, "IlliniToken: caller is not the owner");
@@ -63,7 +63,7 @@ contract IlliniToken {
     }
 
     function approve(address spender, uint256 amount) external returns (bool) {
-        require(spender != address(0), "IllniToken: approve to zero address");
+        require(spender != address(0), "IlliniToken: approve to zero address");
 
         _allowances[msg.sender][spender] = amount;
         emit Approval(msg.sender, spender, amount);
@@ -94,7 +94,7 @@ contract IlliniToken {
      
      function burn(uint256 amount) external {
         uint256 accountBalance = _balances[msg.sender];
-        require(accountBalance >= amount, "IlliniToken: burn exceed balance");
+        require(accountBalance >= amount, "IlliniToken: burn exceeds balance");
      
         unchecked {
             _balances[msg.sender] = accountBalance - amount;
@@ -113,7 +113,7 @@ contract IlliniToken {
         require(to !=  address(0), "IlliniToken: transfer to zero address");
 
         uint256 fromBalance = _balances[from];
-        require(fromBalance >= amount, "IlliniToken: insufficient balanace");
+        require(fromBalance >= amount, "IlliniToken: insufficient balance");
 
         unchecked {
             _balances[from] = fromBalance - amount;

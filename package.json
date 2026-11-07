@@ -17,6 +17,7 @@
     "wallets:transfer": "tsx src/cli.ts wallets:transfer",
     "wallets:history": "tsx src/cli.ts wallets:history",
     "network:status": "tsx src/cli.ts network:status",
+    "token:status": "tsx src/cli.ts token:status",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
