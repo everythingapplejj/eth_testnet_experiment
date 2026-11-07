@@ -3,6 +3,9 @@ pragma solidity ^0.8.24;
 
 //* Code Written by Jiwoong Jung (JJ)
 
+//* This codebase is about creating IlliniToken using and managed by smart contracts. 
+//* Check https://sepolia.etherscan.io/token/0x0b103Dae87b0cDAE47a3afA43cb6c9c0770ADe63 for more information on the blockchain. 
+
 // IlliniToken Project — Program 1: IlliniToken.sol (ERC-20 Cryptocurrency)
 //
 // Objective:
