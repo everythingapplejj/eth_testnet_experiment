@@ -97,7 +97,42 @@ contract TokenTimelock {
             illiniToken.transferFrom(msg.sender, address(this), amount), "TokenTimelock: transferFrom failed"
         );
         require(
-
+            illiniToken.balanceOf(address(this)) == balanceBefore + amount, "TokenTimelock: unsupported token transfer behavior"
         );
+
+        emit LockCreated(lockId, msg.sender, beneficiary, amount, unlockTime);
     } 
+
+    function getLock(uint256 lockId) external view returns (Lock memory) {
+        require(lockId < _locks.length, "TokenTimelock: invalid lock ID");
+        return _locks[lockId];
+    }
+    
+    function getLockCount() external view returns (uint256) {
+        return _locks.length;
+    
+    }
+
+    function getBeneficiaryLockIds(address beneficiary) external view returns (uint256[] memory) {
+        return _beneficiaryLockIds[beneficiary];
+    }
+
+    function withdraw(uint256 lockId) external nonReentrant {
+        require(lockId < _locks.length, "TokenTimelock: invalid lock ID");
+
+        Lock storage userLock = _locks[lockId];
+        require(msg.sender = userLock.beneficiary, "TokenTimelock: not beneficiary");
+        require(block.timestamp >= userLock.unlockTime, "TokenTimelock: still locked");
+        require(!userLock.withdrawn, "TokenTimelock: already withdrawn");
+
+        //* Updating states before transferrring tokens to prevent double spending or double withdrawal
+
+        userLock.withdrawn = true;
+        require(
+            illiniToken.transfer(userLock.beneficiary, userLock.amount),
+            "TokenTimelock: transfer failed"
+        );
+
+        emit LockWithdrawn(lockId, userLock.beneficiary, userLock.amount);
+    }
 }
