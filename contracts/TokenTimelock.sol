@@ -36,7 +36,7 @@ contract TokenTimelock {
 
     Lock [] private _locks;
 
-    mapping(address => uint256[]) private _benficiaryLockIds;
+    mapping(address => uint256[]) private _beneficiaryLockIds;
 
     bool private _entered;
 
@@ -121,7 +121,7 @@ contract TokenTimelock {
         require(lockId < _locks.length, "TokenTimelock: invalid lock ID");
 
         Lock storage userLock = _locks[lockId];
-        require(msg.sender = userLock.beneficiary, "TokenTimelock: not beneficiary");
+        require(msg.sender == userLock.beneficiary, "TokenTimelock: not beneficiary");
         require(block.timestamp >= userLock.unlockTime, "TokenTimelock: still locked");
         require(!userLock.withdrawn, "TokenTimelock: already withdrawn");
 

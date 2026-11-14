@@ -1,0 +1,35 @@
+\documentclass[10pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{setspace}
+\doublespacing
+
+\begin{document}
+
+\title{Project Proposal (Exploring Smart Contracts)}
+\author{Jiwoong Jung, Jiayan Guo, Arjun Sahu}
+
+\maketitle
+
+During the course, we have explored different technologies and cryptographic algorithms that are used in BTC (Bitcoin). During the Binance hack case study, we were introduced the notion of ETH (Ethereum) and smart contract. From the exploration, we found that ETH extends blockchain technology by enabling programmable smart contracts that execute predefined rules. To go beyond the exploration of the class, this project aims to explore the fundamental concepts, functionality, and security considerations of ETH smart contracts through implementing hands on development using Solidity programming language. 
+
+
+Thus, the primary project is trying to answer: "How can solidity smart contracts be used to implement decentralized financial operations, and what technical and security challenges arise when designing and interacting with these contracts?" The project aims to examine how different smart contract mechanisms operate, proposing the implementations of the following system programs:
+
+\begin{itemize}
+    \item IlliniToken: Create an ERC-20 cryptocurrency (ILT) with minting, burning, and transfers.
+    \item TokenFaucet: Distribute 100 ILT per wallet with a 24 hour cooldown. 
+    \item TokenVault: Allow users to deposit, stroe, adn withdraw their own ILT.
+    \item TokenSpender: Implement delegated token spending using approve() and transferFrom()
+    \item TokenMarketplace: Create a marketplace where users purchase virtual products using ILT.
+    \item TokenEscrow: Hold buyer paymetns until delivery confirmation or refund. 
+    \item TokenTimelock: Lock ILT until a specified timestamp for a designated beneficiary.
+    \item MultisigTreasury: Create a treasuryt requiring approval from 2 of 3 owners before transfers.
+    \item ApprovalSecurityLab: Investigate ERC-20 approval vulnerabilities, delegate spending, and wallet draining risks. 
+\end{itemize}
+
+
+This project will use ETH Sepolia testnet to develop and test smart contracts without using real money! Four test wallets, named Alice, Bob, Charlie, and Dana will be created to simulate transactions between different users. We will also create a custom ERC-20 token called IlliniToken(ILT), which will be used throughout the project. Using Solidity, we will develop several smart contracts programs as mentioned above, which demonstrate different blockchain features, such as transferring tokens, storing funds, making payments, locking tokens, loaning system, and managing permissions. Tools such as Foundry and ethers.js will be used to build, deploy, and test teh above contracts. Lastly, during the experiments, information such as transaction records, wallet balances, gas fees, and transaction status will be recorded. These data points will help us understand how smart contracts work and how different implementations affect the behavior and security of the systems. 
+
+\end{document}
