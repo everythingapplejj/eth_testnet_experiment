@@ -430,8 +430,11 @@ Deploying to Sepolia from the CLI isn't wired up yet (Phase 2). `foundry.toml` a
 
 ## IlliniToken Solidity Programming Assignments
 
-> 🚧 **Work in progress.** This is an unfinished educational project. The nine contract files in
-> `contracts/` are comment-only placeholders. None of the assignments has been implemented or tested yet.
+> **Implementation status:** Programs 1, 2, 3 and 7 retain their existing implementations.
+> Programs 4, 5, 6, 8 and 9 are now implemented in the original `contracts/` files, with
+> Foundry tests under `contracts/test/`. See [integration notes and results](docs/assignment-integration.md)
+> for constructors, design decisions, compatibility with the existing token/vault/timelock,
+> and the controlled approval-security observations.
 
 **Contents:**
 
@@ -717,11 +720,11 @@ access control, events.
 
 **Completion checklist**
 
-- [ ] Contract implemented
-- [ ] Compiles with `npm run sol:build`
-- [ ] ≥ 5 tests written, including allowance, balance and authorization negatives
-- [ ] All tests pass
-- [ ] Caller-authorization decision documented and reviewed
+- [x] Contract implemented
+- [x] Compiles with `npm run sol:build`
+- [x] ≥ 5 tests written, including allowance, balance and authorization negatives
+- [x] All tests pass
+- [x] Caller-authorization decision documented and reviewed
 
 ---
 
@@ -766,11 +769,11 @@ owner-only functions, events with `indexed` parameters, payments via allowance.
 
 **Completion checklist**
 
-- [ ] Contract implemented
-- [ ] Compiles with `npm run sol:build`
-- [ ] ≥ 5 tests written, including stock, existence and payment negatives
-- [ ] All tests pass
-- [ ] Payment flow and stock accounting reviewed
+- [x] Contract implemented
+- [x] Compiles with `npm run sol:build`
+- [x] ≥ 5 tests written, including stock, existence and payment negatives
+- [x] All tests pass
+- [x] Payment flow and stock accounting reviewed
 
 ---
 
@@ -816,12 +819,12 @@ checks-effects-interactions, preventing double settlement.
 
 **Completion checklist**
 
-- [ ] Contract implemented
-- [ ] Refund conditions written down
-- [ ] Compiles with `npm run sol:build`
-- [ ] ≥ 5 tests written, covering every state transition and invalid transition
-- [ ] All tests pass
-- [ ] State machine and authorization reviewed
+- [x] Contract implemented
+- [x] Refund conditions written down
+- [x] Compiles with `npm run sol:build`
+- [x] ≥ 5 tests written, covering every state transition and invalid transition
+- [x] All tests pass
+- [x] State machine and authorization reviewed
 
 ---
 
@@ -917,11 +920,11 @@ thresholds, replay/double-execution prevention, constructor validation.
 
 **Completion checklist**
 
-- [ ] Contract implemented
-- [ ] Compiles with `npm run sol:build`
-- [ ] ≥ 5 tests written, covering the threshold, duplicates, and re-execution
-- [ ] All tests pass
-- [ ] Authorization and threshold logic reviewed
+- [x] Contract implemented
+- [x] Compiles with `npm run sol:build`
+- [x] ≥ 5 tests written, covering the threshold, duplicates, and re-execution
+- [x] All tests pass
+- [x] Authorization and threshold logic reviewed
 
 ---
 
@@ -968,11 +971,11 @@ revocation, events as an experiment log, security analysis.
 
 **Completion checklist**
 
-- [ ] Contract implemented
-- [ ] Compiles with `npm run sol:build`
-- [ ] ≥ 5 tests written, covering the legitimate, redirect, revocation, and limited/unlimited cases
-- [ ] All tests pass
-- [ ] Observations written up (what an approval actually authorizes, and why revocation matters)
+- [x] Contract implemented
+- [x] Compiles with `npm run sol:build`
+- [x] ≥ 5 tests written, covering the legitimate, redirect, revocation, and limited/unlimited cases
+- [x] All tests pass
+- [x] Observations written up (what an approval actually authorizes, and why revocation matters)
 
 ---
 
@@ -983,15 +986,15 @@ The repository root is the project root:
 ```text
 eth_testnet_experiment/           (IlliniToken project root)
 ├── contracts/
-│   ├── IlliniToken.sol           Program 1 — ILT ERC-20 token (placeholder)
-│   ├── TokenFaucet.sol           Program 2 — 100 ILT per wallet per 24 h (placeholder)
-│   ├── TokenVault.sol            Program 3 — per-user deposits & withdrawals (placeholder)
-│   ├── TokenSpender.sol          Program 4 — allowance-based payments (placeholder)
-│   ├── TokenMarketplace.sol      Program 5 — products priced in ILT (placeholder)
-│   ├── TokenEscrow.sol           Program 6 — buyer/seller escrow (placeholder)
-│   ├── TokenTimelock.sol         Program 7 — time-locked ILT (placeholder)
-│   ├── MultiSigTreasury.sol      Program 8 — 2-of-3 owner treasury (placeholder)
-│   ├── ApprovalSecurityLab.sol   Program 9 — allowance security experiments (placeholder)
+│   ├── IlliniToken.sol           Program 1 — ILT ERC-20 token (implemented)
+│   ├── TokenFaucet.sol           Program 2 — 100 ILT per wallet per 24 h (implemented)
+│   ├── TokenVault.sol            Program 3 — per-user deposits & withdrawals (implemented)
+│   ├── TokenSpender.sol          Program 4 — allowance-based payments (implemented)
+│   ├── TokenMarketplace.sol      Program 5 — products priced in ILT (implemented)
+│   ├── TokenEscrow.sol           Program 6 — buyer/seller escrow (implemented)
+│   ├── TokenTimelock.sol         Program 7 — time-locked ILT (implemented)
+│   ├── MultiSigTreasury.sol      Program 8 — 2-of-3 owner treasury (implemented)
+│   ├── ApprovalSecurityLab.sol   Program 9 — allowance security experiments (implemented)
 │   ├── TestToken.sol             Foundry setup example (not an assignment)
 │   ├── script/                   Deployment scripts (empty)
 │   └── test/                     Solidity tests (*.t.sol): assignment tests go here
@@ -1036,15 +1039,18 @@ Tests are written with Foundry in `contracts/test/` and run with `npm run sol:te
 
 ### Assignment progress
 
+Programs 1, 2, 3 and 7 already have implementations and regression tests on the base branch.
+Their original checklist entries below are retained; this contribution completes Programs 4, 5, 6, 8 and 9.
+
 - [ ] Program 1 — IlliniToken.sol
 - [ ] Program 2 — TokenFaucet.sol
 - [ ] Program 3 — TokenVault.sol
-- [ ] Program 4 — TokenSpender.sol
-- [ ] Program 5 — TokenMarketplace.sol
-- [ ] Program 6 — TokenEscrow.sol
+- [x] Program 4 — TokenSpender.sol
+- [x] Program 5 — TokenMarketplace.sol
+- [x] Program 6 — TokenEscrow.sol
 - [ ] Program 7 — TokenTimelock.sol
-- [ ] Program 8 — MultiSigTreasury.sol
-- [ ] Program 9 — ApprovalSecurityLab.sol
+- [x] Program 8 — MultiSigTreasury.sol
+- [x] Program 9 — ApprovalSecurityLab.sol
 
 ### Security disclaimer
 
@@ -1106,3 +1112,4 @@ Building blocks for those phases already exist:
 - `verifyNetwork()` guards every connection.
 - `TxHistory` can gain record types for contract calls.
 - `FakeChain` can be swapped for a local devnet (e.g. Anvil) when contract tests are needed.
+

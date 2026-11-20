@@ -1,0 +1,77 @@
+Compiling 50 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.79s
+Compiler run successful!
+2026-11-20T02:44:09.130868Z  WARN traces::etherscan: etherscan config not found
+2026-11-20T02:44:09.152839Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+
+Ran 9 tests for contracts/test/TokenTimelock.t.sol:TokenTimelockTest
+[PASS] test_BeneficiaryCanWithdrawAtUnlockTime() (gas: 231650)
+[PASS] test_CreatesAndIndexesIndependentLocks() (gas: 477549)
+[PASS] test_DepositorCannotWithdrawForBeneficiary() (gas: 220325)
+[PASS] test_FailedTransferDoesNotCreateLock() (gas: 195114)
+[PASS] test_RevertBeforeUnlockTime() (gas: 217907)
+[PASS] test_RevertForPastUnlockTime() (gas: 35538)
+[PASS] test_RevertForZeroAmount() (gas: 37548)
+[PASS] test_RevertForZeroBeneficiary() (gas: 35570)
+[PASS] test_RevertWhenWithdrawingTwice() (gas: 248495)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 4.00ms (386.92µs CPU time)
+
+Ran 9 tests for contracts/test/IlliniToken.t.sol:IlliniTokenTest
+[PASS] test_BurnReducesSupplyAndOwnBalance() (gas: 50463)
+[PASS] test_FailedTransferDoesNotConsumeAllowance() (gas: 32915)
+[PASS] test_InitialSupplyAndMetadata() (gas: 20222)
+[PASS] test_OwnerCanMint() (gas: 39203)
+[PASS] test_RevertWhenBurnExceedsBalance() (gas: 13126)
+[PASS] test_RevertWhenNonOwnerMints() (gas: 11340)
+[PASS] test_SelfTransferPreservesBalanceAndSupply() (gas: 50399)
+[PASS] test_TransferFromConsumesFiniteAllowance() (gas: 72732)
+[PASS] test_UnlimitedAllowanceRemainsUnlimited() (gas: 69398)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 3.97ms (1.19ms CPU time)
+
+Ran 4 tests for contracts/test/TestToken.t.sol:TestTokenTest
+[PASS] test_ApproveThenTransferFrom() (gas: 82364)
+[PASS] test_DeployerGetsSupply() (gas: 12817)
+[PASS] test_RevertWhen_SpendingBeyondAllowance() (gas: 42147)
+[PASS] test_Transfer() (gas: 43553)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 14.04ms (1.30ms CPU time)
+
+Ran 7 tests for contracts/test/TokenFaucet.t.sol:TokenFaucetTest
+[PASS] test_DepositUpdatesFaucetBalance() (gas: 31256)
+[PASS] test_FirstRequestAtTimestampZeroSucceeds() (gas: 77541)
+[PASS] test_RequestSucceedsExactlyAfterCooldown() (gas: 108068)
+[PASS] test_RevertDuringCooldownEvenAtTimestampZero() (gas: 78290)
+[PASS] test_RevertWhenDepositingWithoutApproval() (gas: 61021)
+[PASS] test_UnfundedRequestDoesNotStartCooldown() (gas: 550154)
+[PASS] test_WalletCooldownsAreIndependent() (gas: 133447)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 14.05ms (964.96µs CPU time)
+
+Ran 24 tests for contracts/test/TokenVault.t.sol:TokenVaultTest
+[PASS] testFuzz_AllBorrowersClosingLeavesNoPhantomAssets(uint96,uint96,uint32,uint32) (runs: 256, μ: 441099, ~: 442012)
+[PASS] testFuzz_DonationDoesNotChangeDepositorClaims(uint96) (runs: 256, μ: 146711, ~: 146568)
+[PASS] test_CannotWithdrawAnotherUsersDeposit() (gas: 139695)
+[PASS] test_CollateralCapDoesNotLeaveUnliquidatableDust() (gas: 243132)
+[PASS] test_DepositBeforeRepaymentCannotCapturePastInterest() (gas: 313128)
+[PASS] test_DepositRespectsMinimumShares() (gas: 38133)
+[PASS] test_DepositWithdrawAndRedeem() (gas: 130796)
+[PASS] test_DonationBeforeFirstDepositDoesNotChangePricing() (gas: 121208)
+[PASS] test_DonationCannotTakeVictimsDeposit() (gas: 169198)
+[PASS] test_DonationsCannotBeBorrowedAsDepositorLiquidity() (gas: 265773)
+[PASS] test_ExhaustedCollateralWritesOffDebtAndSharesLoss() (gas: 309644)
+[PASS] test_FailedDepositRollsBackAccounting() (gas: 117703)
+[PASS] test_FrequentAccrualDoesNotDiscardFractionalInterest() (gas: 1719932)
+[PASS] test_FullRepaymentClearsDebtAndStopsInterest() (gas: 271465)
+[PASS] test_InterestAccruesForLoanOpenedAtTimestampZero() (gas: 2351788)
+[PASS] test_MultipleBorrowersLeaveNoPhantomInterest() (gas: 438456)
+[PASS] test_RevertWhenLiquidatingHealthyLoan() (gas: 258799)
+[PASS] test_RevertWhenLiquidationExceedsCloseFactor() (gas: 264797)
+[PASS] test_RevertWhenLoanExceedsLTV() (gas: 200535)
+[PASS] test_RevertWhenNonOwnerSetsPrice() (gas: 11073)
+[PASS] test_RevertWhenRemovingRequiredCollateral() (gas: 256702)
+[PASS] test_TinyLoanCanBeLiquidatedWhenCloseFactorWouldSeizeZero() (gas: 242920)
+[PASS] test_WriteoffClearsAccruedInterestAndFractions() (gas: 297647)
+[PASS] test_ZeroAssetVaultCanAcceptNewDepositsWithoutRevivingOldShares() (gas: 366689)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 38.26ms (49.31ms CPU time)
+
+Ran 5 test suites in 42.14ms (74.32ms CPU time): 53 tests passed, 0 failed, 0 skipped (53 total tests)
+2026-11-20T02:44:09.175168Z  WARN evm::traces: failed to create cache parent="/Users/wushuang/.foundry/cache" err=Operation not permitted (os error 1)
+2026-11-20T02:44:09.175179Z  WARN evm::traces: failed to flush signature cache err=failed to create file "/Users/wushuang/.foundry/cache/signatures": No such file or directory (os error 2)

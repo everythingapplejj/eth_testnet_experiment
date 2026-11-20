@@ -1,7 +1,9 @@
 # IlliniToken Testing Requirements
 
-This file lists the test expectations for the nine IlliniToken Solidity assignments. No assignment tests
-have been written yet. Each one is written by the student alongside its contract.
+This file lists the test expectations for the nine IlliniToken Solidity assignments.
+Existing suites for Programs 1, 2, 3 and 7 remain unchanged. Programs 4, 5, 6, 8 and 9 now have
+module suites, and `contracts/test/AssignmentIntegration.t.sol` tests interoperability with the
+existing token, faucet, lending vault and timelock. See `docs/assignment-integration.md` for results.
 
 ## Where tests go
 
@@ -45,24 +47,25 @@ Tips:
 | 1 | `IlliniToken.sol` | `IlliniToken.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2 | `TokenFaucet.sol` | `TokenFaucet.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3 | `TokenVault.sol` | `TokenVault.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 4 | `TokenSpender.sol` | `TokenSpender.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5 | `TokenMarketplace.sol` | `TokenMarketplace.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 6 | `TokenEscrow.sol` | `TokenEscrow.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 4 | `TokenSpender.sol` | `TokenSpender.t.sol` | [x] | [x] | [x] | [x] | [x] |
+| 5 | `TokenMarketplace.sol` | `TokenMarketplace.t.sol` | [x] | [x] | [x] | [x] | [x] |
+| 6 | `TokenEscrow.sol` | `TokenEscrow.t.sol` | [x] | [x] | [x] | [x] | [x] |
 | 7 | `TokenTimelock.sol` | `TokenTimelock.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 8 | `MultiSigTreasury.sol` | `MultiSigTreasury.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 9 | `ApprovalSecurityLab.sol` | `ApprovalSecurityLab.t.sol` | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 8 | `MultiSigTreasury.sol` | `MultiSigTreasury.t.sol` | [x] | [x] | [x] | [x] | [x] |
+| 9 | `ApprovalSecurityLab.sol` | `ApprovalSecurityLab.t.sol` | [x] | [x] | [x] | [x] | [x] |
 
 As a checklist:
 
 - [ ] Program 1 — IlliniToken tests
 - [ ] Program 2 — TokenFaucet tests
 - [ ] Program 3 — TokenVault tests
-- [ ] Program 4 — TokenSpender tests
-- [ ] Program 5 — TokenMarketplace tests
-- [ ] Program 6 — TokenEscrow tests
+- [x] Program 4 — TokenSpender tests
+- [x] Program 5 — TokenMarketplace tests
+- [x] Program 6 — TokenEscrow tests
 - [ ] Program 7 — TokenTimelock tests
-- [ ] Program 8 — MultiSigTreasury tests
-- [ ] Program 9 — ApprovalSecurityLab tests
+- [x] Program 8 — MultiSigTreasury tests
+- [x] Program 9 — ApprovalSecurityLab tests
 
 Suggested test cases for each program are listed in the root `README.md` under
 **IlliniToken Solidity Programming Assignments**.
+

@@ -1,0 +1,500 @@
+No files changed, compilation skipped
+2026-11-20T02:47:41.897487Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:47:41.899127Z  WARN evm::traces: failed to create cache parent="/Users/wushuang/.foundry/cache" err=Operation not permitted (os error 1)
+2026-11-20T02:47:41.899139Z  WARN evm::traces: failed to flush signature cache err=failed to create file "/Users/wushuang/.foundry/cache/signatures": No such file or directory (os error 2)
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenMarketplace.sol:10:29
+   |
+10 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/ApprovalSecurityLab.t.sol:69:9
+   |
+69 |         t.transfer(A, 10 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenTimelock.sol:27:34
+   |
+27 |     IlliniToken public immutable illiniToken;
+   |                                  ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/AssignmentIntegration.t.sol:76:9
+   |
+76 |         t.transfer(address(treasury), 50 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/MultiSigTreasury.t.sol:12:9
+   |
+12 |         t.transfer(address(q), 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TokenFaucet.t.sol:70:9
+   |
+70 |         token.transfer(address(empty), 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TokenFaucet.t.sol:77:9
+   |
+77 |         token.transfer(alice, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TestToken.t.sol:28:9
+   |
+28 |         token.transfer(bob, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TestToken.t.sol:34:9
+   |
+34 |         token.transfer(bob, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TestToken.t.sol:40:9
+   |
+40 |         token.transferFrom(bob, dana, 40 ether); // charlie moves bob's tokens — bob doesn't sign
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TestToken.t.sol:56:9
+   |
+56 |         token.transferFrom(alice, dana, 11 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> contracts/test/MultiSigTreasury.t.sol:144:9
+    |
+144 |         t.transfer(address(q), 1 ether);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TokenTimelock.t.sol:19:9
+   |
+19 |         token.transfer(alice, 1_000 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/ApprovalSecurityLab.sol:12:29
+   |
+12 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenEscrow.sol:10:29
+   |
+10 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> contracts/TokenTimelock.sol:57:14
+   |
+57 |     modifier nonReentrant() {
+   |              ^^^^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier nonReentrant() {
+           -     require(!_entered, "TokenTimelock: reentrant call");
+           -     _entered = true;
+           -     _;
+           -     _entered = false;
+           - }
+           + modifier nonReentrant() {
+           +     _nonReentrantBefore();
+           +     _;
+           +     _nonReentrantAfter();
+           + }
+           + 
+           + function _nonReentrantBefore() internal {
+           +     require(!_entered, "TokenTimelock: reentrant call");
+           +     _entered = true;
+           + }
+           + 
+           + function _nonReentrantAfter() internal {
+           +     _entered = false;
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/IlliniToken.t.sol:37:9
+   |
+37 |         token.transfer(alice, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/IlliniToken.t.sol:51:9
+   |
+51 |         token.transfer(alice, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/IlliniToken.t.sol:53:9
+   |
+53 |         token.transfer(alice, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenSpender.sol:11:29
+   |
+11 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenMarketplace.sol:11:30
+   |
+11 |     address public immutable owner;
+   |                              ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/IlliniToken.t.sol:61:9
+   |
+61 |         token.transferFrom(address(this), bob, 40 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/IlliniToken.t.sol:69:9
+   |
+69 |         token.transferFrom(address(this), bob, 40 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/IlliniToken.t.sol:78:9
+   |
+78 |         token.transferFrom(alice, bob, 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenSpender.sol:12:30
+   |
+12 |     address public immutable payee;
+   |                              ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[named-struct-fields]: prefer initializing structs with named fields
+  --> contracts/TokenEscrow.sol:51:22
+   |
+51 |         escrows.push(Escrow(msg.sender, seller, amount, deadline, Status.Funded));
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/helpers/AssignmentTestBase.sol:18:9
+   |
+18 |         t.transfer(A, 1000 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/helpers/AssignmentTestBase.sol:19:9
+   |
+19 |         t.transfer(B, 1000 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TokenVault.t.sol:26:9
+   |
+26 |         token.transfer(user, 20_000 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> contracts/IlliniToken.sol:22:28
+   |
+22 |     string public constant name = "IlliniToken";
+   |                            ^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/MultiSigTreasury.sol:10:29
+   |
+10 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TokenVault.t.sol:79:9
+   |
+79 |         token.transfer(address(vault), 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenFaucet.sol:13:29
+   |
+13 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> contracts/TokenMarketplace.sol:22:14
+   |
+22 |     modifier onlyOwner() {
+   |              ^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier onlyOwner() {
+           -     require(msg.sender == owner, "TokenMarketplace: only owner");
+           -     _;
+           - }
+           + modifier onlyOwner() {
+           +     _onlyOwner();
+           +     _;
+           + }
+           + 
+           + function _onlyOwner() internal {
+           +     require(msg.sender == owner, "TokenMarketplace: only owner");
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[named-struct-fields]: prefer initializing structs with named fields
+  --> contracts/TokenMarketplace.sol:41:23
+   |
+41 |         products.push(Product(name, price, stock));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> contracts/IlliniToken.sol:23:28
+   |
+23 |     string public constant symbol = "ILT"; //* Symbol for the illinitoken 
+   |                            ^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> contracts/test/TokenVault.t.sol:91:9
+   |
+91 |         token.transfer(address(vault), 100 ether);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> contracts/test/TokenVault.t.sol:101:9
+    |
+101 |         token.transfer(address(vault), 9_000 ether);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> contracts/MultiSigTreasury.sol:24:14
+   |
+24 |     modifier onlyOwner() {
+   |              ^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier onlyOwner() {
+           -     require(isOwner[msg.sender], "MultiSigTreasury: only owner");
+           -     _;
+           - }
+           + modifier onlyOwner() {
+           +     _onlyOwner();
+           +     _;
+           + }
+           + 
+           + function _onlyOwner() internal {
+           +     require(isOwner[msg.sender], "MultiSigTreasury: only owner");
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> contracts/IlliniToken.sol:24:27
+   |
+24 |     uint8 public constant decimals = 18;
+   |                           ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/IlliniToken.sol:28:30
+   |
+28 |     address public immutable owner;
+   |                              ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> contracts/test/TokenVault.t.sol:318:9
+    |
+318 |         token.transfer(address(vault), donation);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[named-struct-fields]: prefer initializing structs with named fields
+  --> contracts/MultiSigTreasury.sol:45:24
+   |
+45 |         proposals.push(Proposal(to, amount, 0, false));
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenVault.sol:44:29
+   |
+44 |     IERC20 public immutable illiniToken;
+   |                             ^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> contracts/TokenVault.sol:45:30
+   |
+45 |     address public immutable owner;
+   |                              ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> contracts/TokenVault.sol:48:20
+   |
+48 |     uint256 public ethPriceInILT;
+   |                    ^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> contracts/IlliniToken.sol:40:14
+   |
+40 |     modifier onlyOwner() {
+   |              ^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier onlyOwner() {
+           -     require(msg.sender == owner, "IlliniToken: caller is not the owner");
+           -     _;
+           - }
+           + modifier onlyOwner() {
+           +     _onlyOwner();
+           +     _;
+           + }
+           + 
+           + function _onlyOwner() internal {
+           +     require(msg.sender == owner, "IlliniToken: caller is not the owner");
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> contracts/TokenVault.sol:85:47
+   |
+85 |     constructor(address tokenAddress, uint256 initialEthPriceInILT) {
+   |                                               ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> contracts/TokenVault.sol:213:14
+    |
+213 |     function collateralValueInILT(uint256 amountWei) public view returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> contracts/TokenVault.sol:333:14
+    |
+333 |     function setEthPriceInILT(uint256 newPrice) external onlyOwner {
+    |              ^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> contracts/TokenVault.sol:80:14
+   |
+80 |     modifier onlyOwner() {
+   |              ^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier onlyOwner() {
+           -     require(msg.sender == owner, "TokenVault: not owner");
+           -     _;
+           - }
+           + modifier onlyOwner() {
+           +     _onlyOwner();
+           +     _;
+           + }
+           + 
+           + function _onlyOwner() internal {
+           +     require(msg.sender == owner, "TokenVault: not owner");
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+

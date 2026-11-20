@@ -1,0 +1,410 @@
+No files changed, compilation skipped
+2026-11-20T02:47:42.052575Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:47:42.052587Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:47:42.052587Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:47:42.052574Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+
+Ran 9 tests for contracts/test/IlliniToken.t.sol:IlliniTokenTest
+[PASS] test_BurnReducesSupplyAndOwnBalance() (gas: 104183)
+2026-11-20T02:47:42.053419Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+[PASS] test_FailedTransferDoesNotConsumeAllowance() (gas: 96865)
+[PASS] test_InitialSupplyAndMetadata() (gas: 36722)
+[PASS] test_OwnerCanMint() (gas: 66847)
+[PASS] test_RevertWhenBurnExceedsBalance() (gas: 34330)
+[PASS] test_RevertWhenNonOwnerMints() (gas: 33348)
+[PASS] test_SelfTransferPreservesBalanceAndSupply() (gas: 94852)
+[PASS] test_TransferFromConsumesFiniteAllowance() (gas: 129188)
+[PASS] test_UnlimitedAllowanceRemainsUnlimited() (gas: 117354)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 5.64ms (883.42µs CPU time)
+
+Ran 9 tests for contracts/test/TokenTimelock.t.sol:TokenTimelockTest
+[PASS] test_BeneficiaryCanWithdrawAtUnlockTime() (gas: 288388)
+[PASS] test_CreatesAndIndexesIndependentLocks() (gas: 566373)
+[PASS] test_DepositorCannotWithdrawForBeneficiary() (gas: 261425)
+[PASS] test_FailedTransferDoesNotCreateLock() (gas: 242182)
+[PASS] test_RevertBeforeUnlockTime() (gas: 249007)
+[PASS] test_RevertForPastUnlockTime() (gas: 57346)
+[PASS] test_RevertForZeroAmount() (gas: 59272)
+[PASS] test_RevertForZeroBeneficiary() (gas: 57138)
+[PASS] test_RevertWhenWithdrawingTwice() (gas: 317925)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 5.66ms (873.46µs CPU time)
+
+Ran 5 tests for contracts/test/AssignmentIntegration.t.sol:AssignmentIntegrationTest
+[PASS] test_DelegatedPaymentDoesNotAffectVaultDebtOrOtherAllowances() (gas: 802121)
+[PASS] test_FaucetTokensCanFundMarketplacePurchase() (gas: 457503)
+[PASS] test_LabCannotSpendUnapprovedEscrowOrVaultCustody() (gas: 783063)
+[PASS] test_TreasuryPaymentCanBeUsedWithExistingVault() (gas: 641633)
+[PASS] test_VaultWithdrawalCanFundEscrowAndSellerTimelock() (gas: 890231)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.80ms (1.22ms CPU time)
+
+Ran 7 tests for contracts/test/TokenFaucet.t.sol:TokenFaucetTest
+[PASS] test_DepositUpdatesFaucetBalance() (gas: 54232)
+[PASS] test_FirstRequestAtTimestampZeroSucceeds() (gas: 108305)
+[PASS] test_RequestSucceedsExactlyAfterCooldown() (gas: 186196)
+[PASS] test_RevertDuringCooldownEvenAtTimestampZero() (gas: 123618)
+[PASS] test_RevertWhenDepositingWithoutApproval() (gas: 108941)
+[PASS] test_UnfundedRequestDoesNotStartCooldown() (gas: 743750)
+[PASS] test_WalletCooldownsAreIndependent() (gas: 192275)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 5.90ms (1.08ms CPU time)
+
+Ran 11 tests for contracts/test/TokenMarketplace.t.sol:TokenMarketplaceTest
+[PASS] testInsufficientBalance() (gas: 132017)
+[PASS] testMissingProduct() (gas: 39334)
+[PASS] testOutOfStock() (gas: 145175)
+[PASS] testOwnerOnly() (gas: 57637)
+[PASS] testPaymentRollback() (gas: 88741)
+[PASS] testPriceUpdate() (gas: 102092)
+[PASS] testProduct() (gas: 16084)
+[PASS] testPurchase() (gas: 92208)
+[PASS] testPurchaseEvent() (gas: 68334)
+[PASS] test_InvalidTokenAddress() (gas: 362718)
+[PASS] test_UnknownPriceUpdateAndInvalidProductInputs() (gas: 106433)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 6.21ms (1.58ms CPU time)
+
+Ran 10 tests for contracts/test/TokenSpender.t.sol:TokenSpenderTest
+[PASS] testAboveAllowance() (gas: 117788)
+[PASS] testAboveBalance() (gas: 123638)
+[PASS] testNoApproval() (gas: 65830)
+[PASS] testPayment() (gas: 182285)
+[PASS] testPaymentEvent() (gas: 143185)
+[PASS] testRevoked() (gas: 138403)
+[PASS] testUnauthorized() (gas: 91714)
+[PASS] testZeroPayee() (gas: 145970)
+[PASS] test_ExistingTokenAndFailedPaymentAccounting() (gas: 143400)
+[PASS] test_InvalidTokenAddress() (gas: 286652)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 6.29ms (1.70ms CPU time)
+
+Ran 14 tests for contracts/test/TokenEscrow.t.sol:TokenEscrowTest
+[PASS] testDeadlineRefund() (gas: 122483)
+[PASS] testDoubleRelease() (gas: 106989)
+[PASS] testEarlyRefund() (gas: 46400)
+[PASS] testFunded() (gas: 19799)
+[PASS] testInvalidCreation() (gas: 100013)
+[PASS] testRefundThenReleaseAndRefund() (gas: 139884)
+[PASS] testRelease() (gas: 89320)
+[PASS] testReleaseThenRefund() (gas: 107259)
+[PASS] testSettlementEvent() (gas: 74350)
+[PASS] testUnauthorizedRefund() (gas: 76543)
+[PASS] testUnauthorizedRelease() (gas: 76318)
+[PASS] test_FailedFundingDoesNotConsumeIdOrCustody() (gas: 374918)
+[PASS] test_IndependentEscrowsAndMissingIds() (gas: 321859)
+[PASS] test_InvalidTokenAddress() (gas: 381545)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 6.29ms (1.71ms CPU time)
+
+Ran 10 tests for contracts/test/ApprovalSecurityLab.t.sol:ApprovalSecurityLabTest
+[PASS] testAboveAllowance() (gas: 123673)
+[PASS] testInsufficientBalance() (gas: 105294)
+[PASS] testLegitimate() (gas: 130689)
+[PASS] testLimitedExposure() (gas: 171015)
+[PASS] testObservationEvent() (gas: 140118)
+[PASS] testRedirect() (gas: 139099)
+[PASS] testRevocation() (gas: 125241)
+[PASS] testUnlimitedFutureFunds() (gas: 228847)
+[PASS] test_FailedTransferPreservesExistingTokenAllowance() (gas: 131065)
+[PASS] test_InvalidTokenAddress() (gas: 284734)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 6.37ms (2.37ms CPU time)
+
+Ran 4 tests for contracts/test/TestToken.t.sol:TestTokenTest
+[PASS] test_ApproveThenTransferFrom() (gas: 177564)
+[PASS] test_DeployerGetsSupply() (gas: 14817)
+[PASS] test_RevertWhen_SpendingBeyondAllowance() (gas: 87779)
+[PASS] test_Transfer() (gas: 67197)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 486.92µs (165.38µs CPU time)
+
+Ran 13 tests for contracts/test/MultiSigTreasury.t.sol:MultiSigTreasuryTest
+[PASS] testDuplicateApproval() (gas: 121578)
+[PASS] testGovernanceEvents() (gas: 323788)
+[PASS] testInsufficientFundsRollback() (gas: 306487)
+[PASS] testInvalidOwners() (gas: 412068)
+[PASS] testMissingProposal() (gas: 36451)
+[PASS] testOneApproval() (gas: 121348)
+[PASS] testOutsider() (gas: 88099)
+[PASS] testOwners() (gas: 31648)
+[PASS] testProposalNoAutoApproval() (gas: 25903)
+[PASS] testReplay() (gas: 268601)
+[PASS] testTwoApprovals() (gas: 243075)
+[PASS] test_FailedExecutionCanRetryAfterFunding() (gas: 419265)
+[PASS] test_InvalidTokenAddress() (gas: 387243)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 677.88µs (783.29µs CPU time)
+
+Ran 24 tests for contracts/test/TokenVault.t.sol:TokenVaultTest
+[PASS] testFuzz_AllBorrowersClosingLeavesNoPhantomAssets(uint96,uint96,uint32,uint32) (runs: 256, μ: 810546, ~: 811165)
+[PASS] testFuzz_DonationDoesNotChangeDepositorClaims(uint96) (runs: 256, μ: 232085, ~: 231952)
+[PASS] test_CannotWithdrawAnotherUsersDeposit() (gas: 191435)
+[PASS] test_CollateralCapDoesNotLeaveUnliquidatableDust() (gas: 477024)
+[PASS] test_DepositBeforeRepaymentCannotCapturePastInterest() (gas: 622078)
+[PASS] test_DepositRespectsMinimumShares() (gas: 59645)
+[PASS] test_DepositWithdrawAndRedeem() (gas: 317931)
+[PASS] test_DonationBeforeFirstDepositDoesNotChangePricing() (gas: 237709)
+[PASS] test_DonationCannotTakeVictimsDeposit() (gas: 404517)
+[PASS] test_DonationsCannotBeBorrowedAsDepositorLiquidity() (gas: 415321)
+[PASS] test_ExhaustedCollateralWritesOffDebtAndSharesLoss() (gas: 686743)
+[PASS] test_FailedDepositRollsBackAccounting() (gas: 162239)
+[PASS] test_FrequentAccrualDoesNotDiscardFractionalInterest() (gas: 7197638)
+[PASS] test_FullRepaymentClearsDebtAndStopsInterest() (gas: 506227)
+[PASS] test_InterestAccruesForLoanOpenedAtTimestampZero() (gas: 2720506)
+[PASS] test_MultipleBorrowersLeaveNoPhantomInterest() (gas: 789680)
+[PASS] test_RevertWhenLiquidatingHealthyLoan() (gas: 381759)
+[PASS] test_RevertWhenLiquidationExceedsCloseFactor() (gas: 411033)
+[PASS] test_RevertWhenLoanExceedsLTV() (gas: 274551)
+[PASS] test_RevertWhenNonOwnerSetsPrice() (gas: 32361)
+[PASS] test_RevertWhenRemovingRequiredCollateral() (gas: 379282)
+[PASS] test_TinyLoanCanBeLiquidatedWhenCloseFactorWouldSeizeZero() (gas: 476687)
+[PASS] test_WriteoffClearsAccruedInterestAndFractions() (gas: 520134)
+[PASS] test_ZeroAssetVaultCanAcceptNewDepositsWithoutRevivingOldShares() (gas: 687105)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 59.28ms (81.45ms CPU time)
+
+╭----------------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/ApprovalSecurityLab.sol:ApprovalSecurityLab Contract |                 |       |        |       |         |
++=====================================================================================================================+
+| Deployment Cost                                                | Deployment Size |       |        |       |         |
+|----------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| 433703                                                         | 2082            |       |        |       |         |
+|----------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                                |                 |       |        |       |         |
+|----------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                                  | Min             | Avg   | Median | Max   | # Calls |
+|----------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| checkAllowance                                                 | 6061            | 6061  | 6061   | 6061  | 4       |
+|----------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| executeApprovedTransfer                                        | 40365           | 51612 | 45665  | 74741 | 15      |
+╰----------------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/IlliniToken.sol:IlliniToken Contract |                 |       |        |       |         |
++=====================================================================================================+
+| Deployment Cost                                | Deployment Size |       |        |       |         |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| 650983                                         | 3140            |       |        |       |         |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                |                 |       |        |       |         |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                  | Min             | Avg   | Median | Max   | # Calls |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| allowance                                      | 832             | 2420  | 2832   | 2832  | 34      |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| approve                                        | 24198           | 45430 | 46482  | 46482 | 180     |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| balanceOf                                      | 556             | 1666  | 2556   | 2556  | 3075    |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| burn                                           | 23750           | 28675 | 28675  | 33601 | 2       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| decimals                                       | 292             | 292   | 292    | 292   | 1       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| mint                                           | 22610           | 37016 | 37016  | 51423 | 2       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| name                                           | 392             | 392   | 392    | 392   | 1       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| owner                                          | 259             | 259   | 259    | 259   | 1       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| symbol                                         | 457             | 457   | 457    | 457   | 1       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| totalSupply                                    | 2338            | 2338  | 2338   | 2338  | 7       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| transfer                                       | 26890           | 42863 | 34526  | 51602 | 511     |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| transferFrom                                   | 32148           | 48584 | 54355  | 59249 | 3       |
+╰------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭----------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/MultiSigTreasury.sol:MultiSigTreasury Contract |                 |       |        |       |         |
++===============================================================================================================+
+| Deployment Cost                                          | Deployment Size |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| 700137                                                   | 3445            |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                          |                 |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                            | Min             | Avg   | Median | Max   | # Calls |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| approveTransfer                                          | 23754           | 59910 | 57258  | 74358 | 17      |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| executeTransfer                                          | 23798           | 66885 | 75814  | 91001 | 10      |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| getApprovalCount                                         | 4715            | 4715  | 4715   | 4715  | 2       |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| isOwner                                                  | 2576            | 2576  | 2576   | 2576  | 4       |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| proposals                                                | 11029           | 11029 | 11029  | 11029 | 2       |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| proposeTransfer                                          | 24236           | 90253 | 97155  | 97155 | 18      |
+╰----------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭--------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/TestToken.sol:TestToken Contract |                 |       |        |       |         |
++=================================================================================================+
+| Deployment Cost                            | Deployment Size |       |        |       |         |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| 541035                                     | 2729            |       |        |       |         |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                            |                 |       |        |       |         |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                              | Min             | Avg   | Median | Max   | # Calls |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| allowance                                  | 2810            | 2810  | 2810   | 2810  | 1       |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| approve                                    | 46366           | 46372 | 46372  | 46378 | 2       |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| balanceOf                                  | 2559            | 2559  | 2559   | 2559  | 3       |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| totalSupply                                | 2325            | 2325  | 2325   | 2325  | 1       |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| transfer                                   | 51625           | 51625 | 51625  | 51625 | 2       |
+|--------------------------------------------+-----------------+-------+--------+-------+---------|
+| transferFrom                               | 24959           | 38914 | 38914  | 52869 | 2       |
+╰--------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭------------------------------------------------+-----------------+--------+--------+--------+---------╮
+| contracts/TokenEscrow.sol:TokenEscrow Contract |                 |        |        |        |         |
++=======================================================================================================+
+| Deployment Cost                                | Deployment Size |        |        |        |         |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+| 757505                                         | 3550            |        |        |        |         |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                |                 |        |        |        |         |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                  | Min             | Avg    | Median | Max    | # Calls |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+| confirmDelivery                                | 31220           | 53413  | 69668  | 74468  | 11      |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+| createEscrow                                   | 27189           | 155323 | 182535 | 182535 | 22      |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getEscrowStatus                                | 2472            | 4338   | 4805   | 4805   | 5       |
+|------------------------------------------------+-----------------+--------+--------+--------+---------|
+| requestRefund                                  | 31154           | 45903  | 34387  | 67614  | 8       |
+╰------------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+╭------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/TokenFaucet.sol:TokenFaucet Contract |                 |       |        |       |         |
++=====================================================================================================+
+| Deployment Cost                                | Deployment Size |       |        |       |         |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| 503892                                         | 2362            |       |        |       |         |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                |                 |       |        |       |         |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                  | Min             | Avg   | Median | Max   | # Calls |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| depositTokens                                  | 35420           | 58266 | 62694  | 62788 | 10      |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| getFaucetBalance                               | 5684            | 5684  | 5684   | 5684  | 2       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| getRemainingTime                               | 2532            | 3724  | 3724   | 4916  | 4       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| lastRequestTime                                | 2540            | 2540  | 2540   | 2540  | 3       |
+|------------------------------------------------+-----------------+-------+--------+-------+---------|
+| requestTokens                                  | 31130           | 74810 | 83677  | 98777 | 10      |
+╰------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭----------------------------------------------------------+-----------------+-------+--------+--------+---------╮
+| contracts/TokenMarketplace.sol:TokenMarketplace Contract |                 |       |        |        |         |
++================================================================================================================+
+| Deployment Cost                                          | Deployment Size |       |        |        |         |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+| 701686                                                   | 3314            |       |        |        |         |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+|                                                          |                 |       |        |        |         |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+| Function Name                                            | Min             | Avg   | Median | Max    | # Calls |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+| addProduct                                               | 22530           | 96021 | 114317 | 114425 | 15      |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+| buyProduct                                               | 28774           | 48701 | 53635  | 58435  | 10      |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+| getProduct                                               | 10002           | 10002 | 10002  | 10002  | 5       |
+|----------------------------------------------------------+-----------------+-------+--------+--------+---------|
+| updateProductPrice                                       | 21830           | 26147 | 23943  | 30535  | 5       |
+╰----------------------------------------------------------+-----------------+-------+--------+--------+---------╯
+
+╭--------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/TokenSpender.sol:TokenSpender Contract |                 |       |        |       |         |
++=======================================================================================================+
+| Deployment Cost                                  | Deployment Size |       |        |       |         |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| 408567                                           | 2093            |       |        |       |         |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                  |                 |       |        |       |         |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                    | Min             | Avg   | Median | Max   | # Calls |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| checkAllowance                                   | 6062            | 6062  | 6062   | 6062  | 1       |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| checkBalance                                     | 5846            | 5846  | 5846   | 5846  | 1       |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| illiniToken                                      | 303             | 303   | 303    | 303   | 1       |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| spendTokens                                      | 27127           | 60527 | 55196  | 88729 | 9       |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| totalPaid                                        | 2508            | 2508  | 2508   | 2508  | 3       |
+╰--------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭----------------------------------------------------+-----------------+--------+--------+--------+---------╮
+| contracts/TokenTimelock.sol:TokenTimelock Contract |                 |        |        |        |         |
++===========================================================================================================+
+| Deployment Cost                                    | Deployment Size |        |        |        |         |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| 766664                                             | 3666            |        |        |        |         |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                    |                 |        |        |        |         |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                      | Min             | Avg    | Median | Max    | # Calls |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| createLock                                         | 44304           | 157922 | 196350 | 202176 | 12      |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getBeneficiaryLockIds                              | 2882            | 5154   | 5154   | 7427   | 2       |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getLock                                            | 13648           | 13648  | 13648  | 13648  | 3       |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getLockCount                                       | 2301            | 2301   | 2301   | 2301   | 2       |
+|----------------------------------------------------+-----------------+--------+--------+--------+---------|
+| withdraw                                           | 48225           | 69140  | 70207  | 87924  | 6       |
+╰----------------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+╭----------------------------------------------+-----------------+--------+--------+--------+---------╮
+| contracts/TokenVault.sol:TokenVault Contract |                 |        |        |        |         |
++=====================================================================================================+
+| Deployment Cost                              | Deployment Size |        |        |        |         |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| 2274826                                      | 10566           |        |        |        |         |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                              |                 |        |        |        |         |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                | Min             | Avg    | Median | Max    | # Calls |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| addCollateral                                | 47487           | 47487  | 47487  | 47487  | 529     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| borrow                                       | 31142           | 132871 | 130778 | 136378 | 530     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| debtOf                                       | 4954            | 6617   | 4954   | 9937   | 779     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| deposit(uint256)                             | 87097           | 138030 | 138397 | 138491 | 540     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| deposit(uint256,uint256)                     | 45235           | 45235  | 45235  | 45235  | 1       |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| depositBalance                               | 14449           | 14449  | 14449  | 14449  | 520     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| liquidate                                    | 49113           | 85466  | 83294  | 132703 | 7       |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| loans                                        | 9007            | 9007   | 9007   | 9007   | 1       |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| redeem                                       | 54887           | 58131  | 54935  | 68605  | 10      |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| removeCollateral                             | 48774           | 68505  | 68426  | 102626 | 103     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| repay                                        | 67619           | 97606  | 100256 | 121455 | 775     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| setEthPriceInILT                             | 21771           | 27316  | 28020  | 28032  | 9       |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| shares                                       | 2550            | 2550   | 2550   | 2550   | 3       |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| totalAssets                                  | 9432            | 9432   | 9432   | 9432   | 530     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| totalPrincipalBorrowed                       | 2374            | 2374   | 2374   | 2374   | 261     |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| totalShares                                  | 2373            | 2373   | 2373   | 2373   | 5       |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| withdraw                                     | 42237           | 60202  | 66455  | 69084  | 5       |
+╰----------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+
+Ran 11 test suites in 105.49ms (108.62ms CPU time): 116 tests passed, 0 failed, 0 skipped (116 total tests)

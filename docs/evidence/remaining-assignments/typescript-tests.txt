@@ -1,0 +1,18 @@
+
+> eth-testnet-experiment@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /Users/wushuang/Documents/Codex/2026-11-19/https-github-com-everythingapplejj-eth-testnet/work/main-integration
+
+
+ Test Files  4 passed (4)
+      Tests  57 passed (57)
+   Start at  20:45:38
+   Duration  791ms (import 43%, tests 41%, transform 15%, worker 1%)
+
+npm notice
+npm notice New major version of npm available! 10.9.8 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

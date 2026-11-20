@@ -1,0 +1,187 @@
+Compiling 10 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.09s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> contracts/test/MultiSigTreasury.t.sol:24:5:
+   |
+24 |     function testOwners() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> contracts/test/MultiSigTreasury.t.sol:35:5:
+   |
+35 |     function testProposalNoAutoApproval() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> contracts/test/TokenEscrow.t.sol:17:5:
+   |
+17 |     function testFunded() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> contracts/test/TokenMarketplace.t.sol:16:5:
+   |
+16 |     function testProduct() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+2026-11-20T02:46:23.551416Z  WARN traces::etherscan: etherscan config not found
+2026-11-20T02:46:23.557749Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:46:23.557763Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:46:23.557895Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:46:23.557749Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:46:23.558617Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+2026-11-20T02:46:23.566222Z  WARN evm::traces: failed to read cache file path="/Users/wushuang/.foundry/cache/signatures" err=Read { source: Os { code: 2, kind: NotFound, message: "No such file or directory" }, path: "/Users/wushuang/.foundry/cache/signatures" }
+
+Ran 4 tests for contracts/test/TestToken.t.sol:TestTokenTest
+[PASS] test_ApproveThenTransferFrom() (gas: 82364)
+[PASS] test_DeployerGetsSupply() (gas: 12817)
+[PASS] test_RevertWhen_SpendingBeyondAllowance() (gas: 42147)
+[PASS] test_Transfer() (gas: 43553)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 3.82ms (310.46µs CPU time)
+
+Ran 9 tests for contracts/test/IlliniToken.t.sol:IlliniTokenTest
+[PASS] test_BurnReducesSupplyAndOwnBalance() (gas: 50463)
+[PASS] test_FailedTransferDoesNotConsumeAllowance() (gas: 32915)
+[PASS] test_InitialSupplyAndMetadata() (gas: 20222)
+[PASS] test_OwnerCanMint() (gas: 39203)
+[PASS] test_RevertWhenBurnExceedsBalance() (gas: 13126)
+[PASS] test_RevertWhenNonOwnerMints() (gas: 11340)
+[PASS] test_SelfTransferPreservesBalanceAndSupply() (gas: 50399)
+[PASS] test_TransferFromConsumesFiniteAllowance() (gas: 72732)
+[PASS] test_UnlimitedAllowanceRemainsUnlimited() (gas: 69398)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 4.03ms (542.83µs CPU time)
+
+Ran 10 tests for contracts/test/ApprovalSecurityLab.t.sol:ApprovalSecurityLabTest
+[PASS] testAboveAllowance() (gas: 64517)
+[PASS] testInsufficientBalance() (gas: 56838)
+[PASS] testLegitimate() (gas: 58534)
+[PASS] testLimitedExposure() (gas: 78119)
+[PASS] testObservationEvent() (gas: 91962)
+[PASS] testRedirect() (gas: 72643)
+[PASS] testRevocation() (gas: 44025)
+[PASS] testUnlimitedFutureFunds() (gas: 108259)
+[PASS] test_FailedTransferPreservesExistingTokenAllowance() (gas: 67609)
+[PASS] test_InvalidTokenAddress() (gas: 118470)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 4.24ms (880.71µs CPU time)
+
+Ran 5 tests for contracts/test/AssignmentIntegration.t.sol:AssignmentIntegrationTest
+[PASS] test_DelegatedPaymentDoesNotAffectVaultDebtOrOtherAllowances() (gas: 389512)
+[PASS] test_FaucetTokensCanFundMarketplacePurchase() (gas: 239800)
+[PASS] test_LabCannotSpendUnapprovedEscrowOrVaultCustody() (gas: 375884)
+[PASS] test_TreasuryPaymentCanBeUsedWithExistingVault() (gas: 346968)
+[PASS] test_VaultWithdrawalCanFundEscrowAndSellerTimelock() (gas: 553955)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.34ms (1.03ms CPU time)
+
+Ran 9 tests for contracts/test/TokenTimelock.t.sol:TokenTimelockTest
+[PASS] test_BeneficiaryCanWithdrawAtUnlockTime() (gas: 231650)
+[PASS] test_CreatesAndIndexesIndependentLocks() (gas: 477549)
+[PASS] test_DepositorCannotWithdrawForBeneficiary() (gas: 220325)
+[PASS] test_FailedTransferDoesNotCreateLock() (gas: 195114)
+[PASS] test_RevertBeforeUnlockTime() (gas: 217907)
+[PASS] test_RevertForPastUnlockTime() (gas: 35538)
+[PASS] test_RevertForZeroAmount() (gas: 37548)
+[PASS] test_RevertForZeroBeneficiary() (gas: 35570)
+[PASS] test_RevertWhenWithdrawingTwice() (gas: 248495)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 4.43ms (982.25µs CPU time)
+
+Ran 10 tests for contracts/test/TokenSpender.t.sol:TokenSpenderTest
+[PASS] testAboveAllowance() (gas: 70144)
+[PASS] testAboveBalance() (gas: 75550)
+[PASS] testNoApproval() (gas: 44258)
+[PASS] testPayment() (gas: 108997)
+[PASS] testPaymentEvent() (gas: 85121)
+[PASS] testRevoked() (gas: 54907)
+[PASS] testUnauthorized() (gas: 48570)
+[PASS] testZeroPayee() (gas: 63262)
+[PASS] test_ExistingTokenAndFailedPaymentAccounting() (gas: 81136)
+[PASS] test_InvalidTokenAddress() (gas: 120996)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 4.40ms (1.18ms CPU time)
+
+Ran 7 tests for contracts/test/TokenFaucet.t.sol:TokenFaucetTest
+[PASS] test_DepositUpdatesFaucetBalance() (gas: 31256)
+[PASS] test_FirstRequestAtTimestampZeroSucceeds() (gas: 77541)
+[PASS] test_RequestSucceedsExactlyAfterCooldown() (gas: 108068)
+[PASS] test_RevertDuringCooldownEvenAtTimestampZero() (gas: 78290)
+[PASS] test_RevertWhenDepositingWithoutApproval() (gas: 61021)
+[PASS] test_UnfundedRequestDoesNotStartCooldown() (gas: 550154)
+[PASS] test_WalletCooldownsAreIndependent() (gas: 133447)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 470.67µs (352.29µs CPU time)
+
+Ran 11 tests for contracts/test/TokenMarketplace.t.sol:TokenMarketplaceTest
+[PASS] testInsufficientBalance() (gas: 54977)
+[PASS] testMissingProduct() (gas: 18130)
+[PASS] testOutOfStock() (gas: 58299)
+[PASS] testOwnerOnly() (gas: 13855)
+[PASS] testPaymentRollback() (gas: 46289)
+[PASS] testPriceUpdate() (gas: 56296)
+[PASS] testProduct() (gas: 16084)
+[PASS] testPurchase() (gas: 56816)
+[PASS] testPurchaseEvent() (gas: 49942)
+[PASS] test_InvalidTokenAddress() (gas: 119005)
+[PASS] test_UnknownPriceUpdateAndInvalidProductInputs() (gas: 19487)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 459.08µs (428.71µs CPU time)
+
+Ran 14 tests for contracts/test/TokenEscrow.t.sol:TokenEscrowTest
+[PASS] testDeadlineRefund() (gas: 77199)
+[PASS] testDoubleRelease() (gas: 64205)
+[PASS] testEarlyRefund() (gas: 25208)
+[PASS] testFunded() (gas: 17799)
+[PASS] testInvalidCreation() (gas: 35057)
+[PASS] testRefundThenReleaseAndRefund() (gas: 67908)
+[PASS] testRelease() (gas: 65228)
+[PASS] testReleaseThenRefund() (gas: 64475)
+[PASS] testSettlementEvent() (gas: 60758)
+[PASS] testUnauthorizedRefund() (gas: 34159)
+[PASS] testUnauthorizedRelease() (gas: 33934)
+[PASS] test_FailedFundingDoesNotConsumeIdOrCustody() (gas: 254534)
+[PASS] test_IndependentEscrowsAndMissingIds() (gas: 208667)
+[PASS] test_InvalidTokenAddress() (gas: 118982)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 4.95ms (1.02ms CPU time)
+
+Ran 24 tests for contracts/test/TokenVault.t.sol:TokenVaultTest
+[PASS] testFuzz_AllBorrowersClosingLeavesNoPhantomAssets(uint96,uint96,uint32,uint32) (runs: 256, μ: 439910, ~: 442004)
+[PASS] testFuzz_DonationDoesNotChangeDepositorClaims(uint96) (runs: 256, μ: 146713, ~: 146568)
+[PASS] test_CannotWithdrawAnotherUsersDeposit() (gas: 139695)
+[PASS] test_CollateralCapDoesNotLeaveUnliquidatableDust() (gas: 243132)
+[PASS] test_DepositBeforeRepaymentCannotCapturePastInterest() (gas: 313128)
+[PASS] test_DepositRespectsMinimumShares() (gas: 38133)
+[PASS] test_DepositWithdrawAndRedeem() (gas: 130796)
+[PASS] test_DonationBeforeFirstDepositDoesNotChangePricing() (gas: 121208)
+[PASS] test_DonationCannotTakeVictimsDeposit() (gas: 169198)
+[PASS] test_DonationsCannotBeBorrowedAsDepositorLiquidity() (gas: 265773)
+[PASS] test_ExhaustedCollateralWritesOffDebtAndSharesLoss() (gas: 309644)
+[PASS] test_FailedDepositRollsBackAccounting() (gas: 117703)
+[PASS] test_FrequentAccrualDoesNotDiscardFractionalInterest() (gas: 1719932)
+[PASS] test_FullRepaymentClearsDebtAndStopsInterest() (gas: 271465)
+[PASS] test_InterestAccruesForLoanOpenedAtTimestampZero() (gas: 2351788)
+[PASS] test_MultipleBorrowersLeaveNoPhantomInterest() (gas: 438456)
+[PASS] test_RevertWhenLiquidatingHealthyLoan() (gas: 258799)
+[PASS] test_RevertWhenLiquidationExceedsCloseFactor() (gas: 264797)
+[PASS] test_RevertWhenLoanExceedsLTV() (gas: 200535)
+[PASS] test_RevertWhenNonOwnerSetsPrice() (gas: 11073)
+[PASS] test_RevertWhenRemovingRequiredCollateral() (gas: 256702)
+[PASS] test_TinyLoanCanBeLiquidatedWhenCloseFactorWouldSeizeZero() (gas: 242920)
+[PASS] test_WriteoffClearsAccruedInterestAndFractions() (gas: 297647)
+[PASS] test_ZeroAssetVaultCanAcceptNewDepositsWithoutRevivingOldShares() (gas: 366689)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 34.90ms (49.02ms CPU time)
+
+Ran 13 tests for contracts/test/MultiSigTreasury.t.sol:MultiSigTreasuryTest
+[PASS] testDuplicateApproval() (gas: 67194)
+[PASS] testGovernanceEvents() (gas: 212544)
+[PASS] testInsufficientFundsRollback() (gas: 182431)
+[PASS] testInvalidOwners() (gas: 199164)
+[PASS] testMissingProposal() (gas: 15247)
+[PASS] testOneApproval() (gas: 70964)
+[PASS] testOutsider() (gas: 24143)
+[PASS] testOwners() (gas: 25648)
+[PASS] testProposalNoAutoApproval() (gas: 19903)
+[PASS] testReplay() (gas: 161833)
+[PASS] testTwoApprovals() (gas: 165499)
+[PASS] test_FailedExecutionCanRetryAfterFunding() (gas: 252673)
+[PASS] test_InvalidTokenAddress() (gas: 128062)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 39.49ms (1.23ms CPU time)
+
+Ran 11 test suites in 43.04ms (105.53ms CPU time): 116 tests passed, 0 failed, 0 skipped (116 total tests)
+2026-11-20T02:46:23.596116Z  WARN evm::traces: failed to create cache parent="/Users/wushuang/.foundry/cache" err=Operation not permitted (os error 1)
+2026-11-20T02:46:23.596127Z  WARN evm::traces: failed to flush signature cache err=failed to create file "/Users/wushuang/.foundry/cache/signatures": No such file or directory (os error 2)
