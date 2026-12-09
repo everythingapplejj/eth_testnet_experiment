@@ -1,0 +1,532 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ==========================================
+% Packages
+% ==========================================
+
+\usepackage[
+    letterpaper,
+    margin=1in,
+    headheight=15pt,
+    headsep=15pt,
+    footskip=28pt
+]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+% ==========================================
+% Document Formatting
+% ==========================================
+
+\raggedbottom
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ==========================================
+% Section Formatting
+% ==========================================
+
+\titleformat{\section}[hang]
+    {\large\bfseries}
+    {\thesection.}
+    {0.6em}
+    {}
+
+\titleformat{\subsection}[hang]
+    {\normalsize\bfseries}
+    {\thesubsection}
+    {0.6em}
+    {}
+
+\titlespacing*{\section}
+    {0pt}{14pt}{5pt}
+
+\titlespacing*{\subsection}
+    {0pt}{10pt}{3pt}
+
+% ==========================================
+% Empty Template Formatting
+% ==========================================
+
+% Replace \templateblank with actual report
+% content when writing each section.
+
+\newcommand{\templateblank}{%
+    \par
+    \begingroup
+        \setlength{\parskip}{0pt}%
+        \setlength{\baselineskip}{0pt}%
+        \noindent\mbox{}\par
+    \endgroup
+    \penalty0\relax
+}
+
+% ==========================================
+% Header and Footer
+% ==========================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small IE 498}
+\fancyhead[R]{\small Introduction to Smart Contracts}
+
+\fancyfoot[C]{\small\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==========================================
+% Figures and Tables
+% ==========================================
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    skip=6pt
+}
+
+\setlength{\textfloatsep}{14pt}
+\setlength{\floatsep}{12pt}
+\setlength{\intextsep}{12pt}
+
+\renewcommand{\arraystretch}{1.15}
+
+% ==========================================
+% List Formatting
+% ==========================================
+
+\setlist{
+    leftmargin=*,
+    itemsep=2pt,
+    topsep=4pt
+}
+
+% ==========================================
+% Hyperlink Configuration
+% ==========================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Introduction to Smart Contracts},
+    pdfauthor={Jiwoong Jung and Arjun Sahu}
+}
+
+% ==========================================
+% Solidity Code Formatting
+% ==========================================
+
+\definecolor{codegreen}{RGB}{0,110,60}
+\definecolor{codegray}{RGB}{110,110,110}
+\definecolor{codeblue}{RGB}{0,70,160}
+\definecolor{codebackground}{RGB}{247,247,247}
+\definecolor{codeborder}{RGB}{210,210,210}
+
+\lstdefinelanguage{Solidity}{
+    keywords={
+        pragma, solidity, contract, function,
+        public, private, external, internal,
+        returns, return, mapping, address,
+        uint256, uint, bool, string, constructor,
+        event, emit, require, revert, modifier,
+        payable, view, pure, memory, storage,
+        calldata, if, else, for, while,
+        import, interface, struct, enum,
+        constant, immutable
+    },
+    sensitive=true,
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+}
+
+\lstset{
+    language=Solidity,
+    backgroundcolor=\color{codebackground},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codegray},
+    numbers=left,
+    numberstyle=\tiny\color{codegray},
+    numbersep=8pt,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{codeborder},
+    showstringspaces=false,
+    tabsize=4,
+    columns=fullflexible,
+    keepspaces=true,
+    captionpos=b,
+    xleftmargin=2em,
+    framexleftmargin=1.8em
+}
+
+% ==========================================
+% Document
+% ==========================================
+
+\begin{document}
+
+% ==========================================
+% Title
+% ==========================================
+
+\begin{center}
+
+    {\Large\bfseries
+    Introduction to Smart Contracts\par}
+
+    \vspace{6pt}
+
+    {\normalsize
+    IE 498 -- Final Project Report\par}
+
+    \vspace{10pt}
+
+    {\normalsize
+    Jiwoong Jung (JJ) \quad Robert \quad Arjun Sahu\par}
+
+    {\small
+    University of Illinois Urbana-Champaign\par}
+
+    {\small
+    Fall 2026\par}
+
+\end{center}
+
+% ==========================================
+% Abstract
+% ==========================================
+
+\begin{abstract}
+
+\templateblank
+
+\end{abstract}
+
+% ==========================================
+% 1. Introduction
+% ==========================================
+
+\section{Introduction}
+
+\templateblank
+
+% ==========================================
+% 2. System Setup
+% ==========================================
+
+\section{System Setup}
+
+\templateblank
+
+% ==========================================
+% 3. Smart Contract Implementation
+% ==========================================
+
+\section{Smart Contract Implementation}
+
+\templateblank
+
+% ------------------------------------------
+% Program 1: IlliniToken
+% ------------------------------------------
+
+The smart contracts in this project were developed using solidity, targeting compiler version 0.8.24 or compatible later versions. As discussed in the presentation, the codebase consists of nine smart contracts, each designed to demonstrate a different application of smart contract on Ethereum. 
+
+For our project demonstration, IlliniToken serves as the foundation of the ecosystem, providing a common currency fro teh the other smart contracts. Each contract defines its won state variables, constructors, functions, and events to manage its respective financial operations. Additionally, OpenZeppelin libraries are used where applicable to support secure3 token interactions and prevent reentry attacks. 
+
+The general structure of a solidity smart contract consist of a compiler version declaration, state variables, events, constructors, and functions. State variables stroe persisrtent date on the blockchain, while constructors initialize the contract during deployment. Functions fdefine the operations that can be performed, including reading and modifying the contract's state. Visibility keywords, such as public, external, and private determine how functions and varaibles can be accessed. Additionally, events are used to record contract activities in blockchain transaction logs. This fundamental structure is consistently applied throughtout the smart contract developed in this project. 
+
+Here is an example codebase and the structure of the solidity smart contract.
+
+\begin{lstlisting}[
+    caption={General structure of a Solidity smart contract},
+    label={lst:solidity_structure}
+]
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract Counter {
+
+    // State Variables
+    uint256 private count;
+
+    // Events
+    event CountChanged(uint256 next);
+
+    // Constructor
+    constructor(uint256 start) {
+        count = start;
+    }
+
+    // Read Function
+    function read() external view returns (uint256) {
+        return count;
+    }
+
+    // Write Function
+    function increment() external {
+        _setCount(count + 1);
+    }
+
+    // Private Function
+    function _setCount(uint256 next) private {
+        count = next;
+        emit CountChanged(next);
+    }
+}
+\end{lstlisting}
+
+
+\subsection{Program 1: IlliniToken (ERC-20)}
+
+\templateblank
+
+
+IlliniToken (ILT) is an ERC-2o0 cryptocrruncy developed to serve as the primary currency for smart contract ecosystem. The contract initializes an initial supply of 1,000,000 ILT with 18 decimal places, which is allocated to the contract developer. Account balances are maintained using a mapping between wallet addresses and token balances, while a nested mapping tracks spending allowances between token owners and approved spenders. 
+
+The contract implements standard ERC-20 operations, including token transfers, balance queries, spending approvals, and delegated transfers. Additionally, the contract owner has the authority to mint new tokens, while indifidual token holders can burn tokens from their own balances. Transfer and approval events are emitted to record relevant transations on the blockchain.  
+
+\begin{algorithm}[H]
+\small
+\caption{IlliniToken Delegated Transfer Mechanism}
+\label{alg:illinitoken}
+\begin{algorithmic}[1]
+
+\Require Sender $f$, recipient $t$, spender $s$, amount $a$
+\Ensure Updated balances and allowance
+
+\State $p \gets \text{allowance}[f][s]$
+\State \textbf{if} $p < a$ \textbf{then revert}
+
+\If{$p \neq 2^{256}-1$}
+    \State $\text{allowance}[f][s] \gets p-a$
+    \State Emit Approval event
+\EndIf
+
+\State \textbf{if} $f=0$ or $t=0$ \textbf{then revert}
+\State \textbf{if} $\text{balance}[f]<a$ \textbf{then revert}
+
+\State $\text{balance}[f] \gets \text{balance}[f]-a$
+\State $\text{balance}[t] \gets \text{balance}[t]+a$
+\State Emit Transfer event
+\State \Return true
+
+\end{algorithmic}
+\end{algorithm}
+
+% ------------------------------------------
+% Program 2: TokenFaucet
+% ------------------------------------------
+
+\subsection{Program 2: TokenFaucet}
+
+\templateblank
+
+TokenFaucet is designed to automate the destribution of the IlliniToken to users. This program was inspired by the BTC fauset back in 2011, where users were able to get 5 BTC for solving capchas. The contract allows each wallet address to claim 100 ILT every 24 hours, provided that the faucet has sufficient token reserves. A mapping is used to record the last request timestamp of each wallet, and the cooldown period is enforced using the blockchain's timestamp.
+
+When the user requests tokens, the contract verifies the remaining cooldown time and available token balance before transferring the tokens. Upon successful execution, the user's last request timestamp is updated. The contract also supports token deposits to replenish its reserves and utilizes OpenZeppenlin's SafeERC20 and ReentryGuard to support secure token transfers and prevent reentrant calls as well. 
+
+Here is the algorithm for the TokenFaucet:
+
+\begin{algorithm}[H]
+\small
+\caption{TokenFaucet Token Distribution Mechanism}
+\label{alg:tokenfaucet}
+\begin{algorithmic}[1]
+
+\Require User $u$, claim amount $a$, current timestamp $t$
+\Ensure Transfer of ILT and updated request timestamp
+
+\State $r \gets \Call{GetRemainingTime}{u}$
+\State \textbf{if} $r > 0$ \textbf{then revert}
+\State \textbf{if} $\text{faucetBalance} < a$ \textbf{then revert}
+
+\State $\text{hasRequested}[u] \gets \text{true}$
+\State $\text{lastRequestTime}[u] \gets t$
+\State $\Call{SafeTransfer}{u,a}$
+\State Emit TokensRequested event
+
+\end{algorithmic}
+\end{algorithm}
+
+% ------------------------------------------
+% Program 3: TokenVault
+% ------------------------------------------
+
+\subsection{Program 3: TokenVault}
+
+\templateblank
+Tokenvault is designed to demonstrate a decentaralized lending and borrowing system using IlliniToken(ILT). THe contract allows users to deposit ILT, withdraw their deposits, and borrow ILT by providing ETH as collateral. Deposits are represented by shares that determine each user;s proportional ownership of the vault's assets basically. 
+The contract implements an annual borrowing interest rate of 8\% and a maximum loan to value ratio of 50\%. Interest accumulates over time based on the outstanding principal without compounding. When borrowers repay their loans, the repayment is first applied to accumulated interest and then to the outstanding pricipal. Additionally, the contract implements a liquidation mechanism for loans exceeding 75\% loan to value ratio to reduce the risk of undercollaterized loans.  Here is the algorithm for such:
+\begin{algorithm}[H]
+\small
+\caption{TokenVault Borrowing Mechanism}
+\label{alg:tokenvault_borrow}
+\begin{algorithmic}[1]
+
+\Require Borrower $u$, loan amount $a$
+\Ensure Updated loan and transferred ILT
+
+\State \textbf{if} $a=0$ or $\text{totalShares}=0$ \textbf{then revert}
+\State \textbf{if} $\text{liquidity}<a$ \textbf{then revert}
+\State \Call{AccrueInterest}{$u$}
+\State $d \gets \text{principal}[u]+\text{interest}[u]+a$
+\State $c \gets \Call{CollateralValue}{u}$
+\State \textbf{if} $d>0.5c$ \textbf{then revert}
+\State $\text{principal}[u] \gets \text{principal}[u]+a$
+\State $\text{totalPrincipal} \gets \text{totalPrincipal}+a$
+\State $\text{liquidity} \gets \text{liquidity}-a$
+\State \Call{SafeTransfer}{$u,a$}
+\State Emit Borrowed event
+
+\end{algorithmic}
+\end{algorithm}
+ 
+% ------------------------------------------
+% Program 4: TokenSpender
+% ------------------------------------------
+
+\subsection{Program 4: TokenSpender}
+
+\templateblank
+
+TokenSpender program is designed to demonstrate the ERC-20 approval and delegated payment mechanism. Thecontract allows users to make payments using IlliniToken to a predefined recipient whose address is specialized during contract deployment and reminas unchanged afterwards. 
+
+Before proceeding with the payment, the user must approve the TokenSpender contract to spend a specified amount of ILT for their behalf. When a payment is requested, the contract verifies that the caller in the payer and that paymetn amount is greated than zero. The contract then transfers the approved tokens to the recipeint and updates teh cumulateive payment amount associated with the payer. Additionally, the contract provides functions to retrieve the user's token balance and remaining spending allowances as well. 
+
+Here is the following algorithm:
+\begin{algorithm}[H]
+\small
+\caption{TokenSpender Payment Mechanism}
+\label{alg:tokenspender}
+\begin{algorithmic}[1]
+
+\Require Caller $s$, payer $u$, amount $a$
+\Ensure Transferred ILT and updated payment record
+
+\State \textbf{if} $s \neq u$ \textbf{then revert}
+\State \textbf{if} $a=0$ \textbf{then revert}
+\State $\text{totalPaid}[u] \gets \text{totalPaid}[u]+a$
+\State \Call{SafeTransferFrom}{$u,\text{payee},a$}
+\State Emit Payment event
+
+\end{algorithmic}
+\end{algorithm}
+
+
+% ------------------------------------------
+% Program 5: TokenMarketplace
+% ------------------------------------------
+
+\subsection{Program 5: TokenMarketplace}
+
+\templateblank
+
+TokenMarketPlace is designed to demonstrate a decentralized marketplace where users can purchase products using IlliniToken (ILT). Each product is presented by a data structure containing name, price, and available stock (number of supplies). The contract owner is responsible for adding new products and updating their prices. 
+
+Before purchasing a product, the buyer must approve the TokenMarketplace contract to spend the required amount of ILT. When a purchase is requested, the contract verifies that the product exists and has sufficient stock. The contract then decreases the product's stock by one and tranfers the required amount of ILT from the buyer to the marketplace owner. Then a purchase event is emitted to the record the above transactions to the blockchain network. 
+Here is the algorihtm: 
+\begin{algorithm}[H]
+\small
+\caption{TokenMarketplace Purchase Mechanism}
+\label{alg:tokenmarketplace}
+\begin{algorithmic}[1]
+
+\Require Buyer $u$, product ID $i$
+\Ensure Updated inventory and transferred ILT
+
+\State \textbf{if} $i \geq \text{products.length}$ \textbf{then revert}
+\State $p \gets \text{products}[i]$
+\State \textbf{if} $p.\text{stock}=0$ \textbf{then revert}
+\State $p.\text{stock} \gets p.\text{stock}-1$
+\State \Call{SafeTransferFrom}{$u,\text{owner},p.\text{price}$}
+\State Emit Purchased event
+
+\end{algorithmic}
+\end{algorithm}
+
+% ------------------------------------------
+% Program 6: TokenEscrow
+% ------------------------------------------
+
+\subsection{Program 6: TokenEscrow}
+
+\templateblank
+
+% ------------------------------------------
+% Program 7: TokenTimelock
+% ------------------------------------------
+
+\subsection{Program 7: TokenTimelock}
+
+\templateblank
+
+% ------------------------------------------
+% Program 8: MultiSigTreasury
+% ------------------------------------------
+
+\subsection{Program 8: MultiSigTreasury}
+
+\templateblank
+
+% ------------------------------------------
+% Program 9: ApprovalSecurityLab
+% ------------------------------------------
+
+\subsection{Program 9: ApprovalSecurityLab}
+
+\templateblank
+
+% ==========================================
+% 4. Results and Discussion
+% ==========================================
+
+\section{Results and Discussion}
+
+\templateblank
+
+% ==========================================
+% 5. Conclusion
+% ==========================================
+
+\section{Conclusion}
+
+\templateblank
+
+% ==========================================
+% References
+% ==========================================
+
+\section*{References}
+
+\templateblank
+
+% ==========================================
+% End of Document
+% ==========================================
+
+\end{document}
